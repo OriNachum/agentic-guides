@@ -1,0 +1,40 @@
+---
+layout: default
+title: Tags
+---
+<div class="tags-page">
+  <h1>Tags</h1>
+
+  {% assign all_tags = "" | split: "" %}
+  {% for guide in site.guides %}
+    {% for tag in guide.tags %}
+      {% unless all_tags contains tag %}
+        {% assign all_tags = all_tags | push: tag %}
+      {% endunless %}
+    {% endfor %}
+  {% endfor %}
+  {% assign sorted_tags = all_tags | sort %}
+
+  <div class="post-tags" style="margin: 1rem 0 2rem;">
+    {% for tag in sorted_tags %}
+    {% assign count = 0 %}
+    {% for guide in site.guides %}
+      {% if guide.tags contains tag %}{% assign count = count | plus: 1 %}{% endif %}
+    {% endfor %}
+    <a class="tag" href="#{{ tag }}">{{ tag }} ({{ count }})</a>
+    {% endfor %}
+  </div>
+
+  {% for tag in sorted_tags %}
+  <h2 id="{{ tag }}">{{ tag }}</h2>
+  <ul>
+    {% for guide in site.guides %}
+    {% if guide.tags contains tag %}
+    <li>
+      <a href="{{ guide.site_url }}">{{ guide.title }}</a>
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</div>

@@ -1,0 +1,32 @@
+---
+layout: default
+title: Guides
+---
+<div class="hero">
+  <h1>Agentic Guides</h1>
+  <p>A curated directory of guides for agentic development — tools, patterns, and workflows for building with AI agents.</p>
+</div>
+
+<div class="star-badge">
+  <iframe src="https://ghbtns.com/github-btn.html?user=OriNachum&repo=agentic-guides&type=star&count=true" frameborder="0" scrolling="0" width="150" height="20" title="GitHub"></iframe>
+</div>
+
+<div class="guides-grid">
+  {% for guide in site.guides %}
+  <div class="guide-card">
+    <h2>{{ guide.title }}</h2>
+    <p>{{ guide.description }}</p>
+    {% if guide.tags.size > 0 %}
+    <div class="guide-tags">
+      {% for tag in guide.tags %}
+      <a class="tag" href="{{ '/tags' | relative_url }}#{{ tag }}">{{ tag }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="guide-links">
+      {% if guide.site_url %}<a href="{{ guide.site_url }}">Visit Guide</a>{% endif %}
+      {% if guide.repo_url %}<a href="{{ guide.repo_url }}">GitHub</a>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

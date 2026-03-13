@@ -1,0 +1,28 @@
+title: Agentic Guides
+description: "A curated directory of guides for agentic development — tools, patterns, and workflows for building with AI agents"
+author: Ori Nachum
+url: "https://agentic-guides.com"
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  toc_levels: 2..3
+
+collections:
+  guides:
+    output: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - LICENSE
+  - .gitignore
+  - Gemfile.lock
+  - CLAUDE.md
+  - .claude/

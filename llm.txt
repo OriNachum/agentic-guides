@@ -1,0 +1,25 @@
+---
+permalink: /llm.txt
+layout: null
+---
+# Agentic Guides
+
+> A curated directory of guides for agentic development — tools, patterns, and workflows for building with AI agents
+
+## About
+
+This site is maintained by Ori Nachum. It curates guides for agentic AI development, covering tools, patterns, and workflows for building with AI agents.
+
+- Site: https://agentic-guides.com
+- Author: Ori Nachum
+- License: CC BY 4.0
+
+## Guides
+
+{% for guide in site.guides %}- [{{ guide.title }}]({{ guide.site_url }}) — {{ guide.description }}
+{% endfor %}
+
+## Feed
+
+- RSS: https://agentic-guides.com/feed.xml
+- Sitemap: https://agentic-guides.com/sitemap.xml
